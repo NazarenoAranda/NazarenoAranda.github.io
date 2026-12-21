@@ -105,6 +105,9 @@ textarea{width:100%;border:1px solid var(--line);background:var(--in);border-rad
 .fig{margin:6px -4px 10px}
 .fig svg{width:100%;height:auto;display:block}
 .st1{fill:light-dark(#fbd9d1,#4a221b)}.st2{fill:light-dark(#f6a896,#7a2f22)}.st3{fill:var(--acc)}
+.pa{fill:light-dark(#dbe4fa,#24305a)}.p1{fill:light-dark(#f6a896,#7a2f22)}.p2{fill:light-dark(#ea6f55,#a8402c)}.p3{fill:var(--acc)}
+.pk{font:700 21px "Barlow Condensed",sans-serif;fill:var(--ink)}.pkw{font:700 21px "Barlow Condensed",sans-serif;fill:#fff}
+.tg.pir{background:var(--soft);color:var(--acc)}
 .stl{font:600 22px Inter,sans-serif;fill:var(--ink)}
 .stk{font:700 26px "Barlow Condensed",sans-serif;fill:var(--ink)}
 .stp{font:700 20px "Barlow Condensed",sans-serif;fill:var(--acc)}
@@ -140,7 +143,18 @@ textarea{width:100%;border:1px solid var(--line);background:var(--in);border-rad
 <section id="info" class="wrap" hidden>
   <h2>Aclaraciones</h2>
 
-  <div class="card">
+  <div class="card" id="card-pir" hidden>
+    <h3>Método pirámide</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Pirámide: 55, 65, 75, 85 y 95 kg"><polygon class="pa" points="60,300 580,300 544,244 96,244" stroke="var(--card)" stroke-width="3" stroke-linejoin="round"/><polygon class="pa" points="96,244 544,244 508,188 132,188" stroke="var(--card)" stroke-width="3" stroke-linejoin="round"/><polygon class="p1" points="132,188 508,188 472,132 168,132" stroke="var(--card)" stroke-width="3" stroke-linejoin="round"/><polygon class="p2" points="168,132 472,132 436,76 204,76" stroke="var(--card)" stroke-width="3" stroke-linejoin="round"/><polygon class="p3" points="204,76 436,76 400,20 240,20" stroke="var(--card)" stroke-width="3" stroke-linejoin="round"/><text class="pk" x="320" y="280" text-anchor="middle">S1 · 55 kg · aproximación</text><text class="pk" x="320" y="224" text-anchor="middle">S2 · 65 kg · aproximación</text><text class="pkw" x="320" y="168" text-anchor="middle">S3 · 75 kg</text><text class="pkw" x="320" y="112" text-anchor="middle">S4 · 85 kg</text><text class="pkw" x="320" y="56" text-anchor="middle">S5 · 95 kg</text></svg>
+    </div>
+    <p>Son <b>5 series</b> y en cada una <b>subís el peso</b>: empezás por la base de la pirámide y terminás en la punta (en el ejemplo, 55 · 65 · 75 · 85 · 95 kg).</p>
+    <p>Las <b>2 primeras series</b> (las más livianas) son de <b>carga moderada</b>: se hacen <b>rápido</b> y <b>no más de 12 repeticiones</b>.</p>
+    <p>Las 3 siguientes son las pesadas: tienen que quedar dentro del rango de repeticiones y del RIR de esa semana.</p>
+    <p class="small">Los kilos del gráfico son un ejemplo: cada uno usa sus propios pesos. En la planilla, los ejercicios con este método tienen la etiqueta “Pirámide”.</p>
+  </div>
+
+  <div class="card" id="card-esc">
     <h3>Método escalera</h3>
     <div class="fig">
       <svg viewBox="0 0 640 300" role="img" aria-label="Escalera: 40, 40, 45, 45, 50 y 50 kg">
@@ -245,7 +259,7 @@ textarea{width:100%;border:1px solid var(--line);background:var(--in);border-rad
 const API_URL='https://script.google.com/macros/s/AKfycbwSVbmMEPIPCJ4qGrXgTev16CrfFJh-avY6XdezbEY6PSHiF7bn7nXKQ7TFtasYeMcO/exec';
 
 // ====== RUTINAS ======
-// k: "esc" = escalera (6 series), "an" = analítico, "esc an" = las dos; tercer valor = cantidad de series (por defecto 4)
+// k: "esc" = escalera (6 series), "pir" = pirámide (5 series), "an" = analítico, "esc an" = las dos; tercer valor = cantidad de series (por defecto 4)
 const R={
   vicky:{titulo:'Mesociclo Vicky',
     A:[["Sentadilla","esc"],["Hip thrust",""],["Cuádriceps (sillón)","an"],["Press banca","esc"],["Vuelos laterales","an"],["Tríceps","an"]],
@@ -257,8 +271,8 @@ const R={
     A:[["Sentadilla","esc"],["Cuádriceps (sillón)","an"],["Press banca","esc"],["Press inclinado con mancuernas",""],["Vuelos laterales","an"],["Tríceps","an"]],
     B:[["Peso muerto","esc"],["Camilla de isquios","an"],["Gemelos en máquina","an"],["Jalones abiertos","esc"],["Dominadas","",3],["Curl de bíceps con barra Z","an"]]},
   naza:{titulo:'Mi mesociclo',
-    A:[["Sentadilla","esc"],["Búlgaras",""],["Cruces de polea alta","esc an"],["Vuelos frontales","an"],["Vuelos laterales","an"],["Tríceps con soga en polea","an"]],
-    B:[["Peso muerto","esc"],["Camilla de isquios sentado","an"],["Jalones abiertos","esc"],["Dominadas","",3],["Curl de bíceps en polea","an",5],["Crunch","",4]]}
+    A:[["Sentadilla","pir"],["Cuádriceps unilateral","an"],["Vuelos laterales","an"],["Vuelos frontales","an"],["Tríceps en polea con barra triángulo","an",5],["Crunch con disco (arriba 2 s contrayendo)","",4]],
+    B:[["Peso muerto","pir"],["Camilla de isquios","an"],["Gemelos en máquina","an"],["Jalones al pecho","pir"],["Dominadas","",3],["Curl de bíceps con barra Z","an"]]}
 };
 const W=[{n:1,tag:"",r:"9 a 12 reps",rir:"RIR 1 a 2",d:[1,2,3,4]},{n:2,tag:"",r:"7 a 9 reps",rir:"RIR 1 a fallo",d:[5,6,7,8]},{n:3,tag:"Máxima",r:"5 a 7 reps",rir:"Al fallo",d:[9,10,11,12]},{n:4,tag:"Descarga",r:"7 a 9 reps",rir:"RIR 2",d:[13,14,15,16]}];
 
@@ -283,6 +297,7 @@ if(!P){
 if(!q.get('atleta')){try{history.replaceState(null,'','?atleta='+encodeURIComponent(ID)+'&clave='+encodeURIComponent(KEY)+location.hash)}catch(e){}}
 document.title=P.titulo;$('ttl').textContent=P.titulo;
 {const an=[...P.A,...P.B].filter(e=>e[1].includes('an')).map(e=>e[0]);
+{const all=[...P.A,...P.B];$('card-esc').hidden=!all.some(e=>e[1].includes('esc'));$('card-pir').hidden=!all.some(e=>e[1].includes('pir'));}
  $('anlist').textContent=an.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', ').replace(/, ([^,]*)$/,' y $1')+' (en la planilla tienen la etiqueta “Analítico”).';}
 
 // ====== ESTADO ======
@@ -294,7 +309,7 @@ const val=k=>st.v[k]?st.v[k][0]:'';
 const pendN=()=>Object.keys(st.pend).length;
 
 const DAYS=[];W.forEach(w=>w.d.forEach(n=>DAYS.push({n,w:w.n,ty:n%2?'A':'B'})));
-const exs=d=>(d.ty==='A'?P.A:P.B).map(([name,k,c])=>({name,k,sets:k.includes('esc')?6:(c||4)}));
+const exs=d=>(d.ty==='A'?P.A:P.B).map(([name,k,c])=>({name,k,sets:k.includes('esc')?6:k.includes('pir')?5:(c||4)}));
 const prevDay=d=>{const i=DAYS.indexOf(d);for(let j=i-1;j>=0;j--)if(DAYS[j].ty===d.ty)return DAYS[j];return null};
 const K=(d,e,s,f)=>`d${d}.${e}.${s}.${f}`;
 function done(d){let t=0,f=0;exs(d).forEach((e,i)=>{for(let s=0;s<e.sets;s++){t++;if(val(K(d.n,i,s,'k'))&&val(K(d.n,i,s,'r')))f++}});return[f,t]}
@@ -302,7 +317,7 @@ const fdate=v=>{if(!v)return'';const[a,m,d]=v.split('-');return d&&m&&a?`${d}/${
 
 // ====== PANTALLA ======
 function exHTML(d,e,i,p){
-  const tag=(e.k.includes('esc')?'<span class="tg esc">Escalera</span>':'')+(e.k.includes('an')?'<span class="tg an">Analítico · excéntrica 3 tiempos</span>':'');
+  const tag=(e.k.includes('esc')?'<span class="tg esc">Escalera</span>':'')+(e.k.includes('pir')?'<span class="tg pir">Pirámide</span>':'')+(e.k.includes('an')?'<span class="tg an">Analítico · excéntrica 3 tiempos</span>':'');
   let rows='';
   for(let s=0;s<e.sets;s++){
     const kk=K(d.n,i,s,'k'),kr=K(d.n,i,s,'r');
@@ -445,7 +460,7 @@ async function weekPDF(n,b){
       doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(217,58,34);
       const fd=fdate(val('d'+d.n+'.date'));
       doc.text(`Día ${d.n} · Entrenamiento ${d.ty}${fd?' · '+fd:''}   (${f}/${t} series)`,14,y);doc.setTextColor(0);
-      const body=exs(d).map((e,i)=>{const r=[e.name+(e.k.includes('esc')?' (escalera)':'')];for(let s=0;s<6;s++){if(s>=e.sets){r.push('');continue}const k=val(K(d.n,i,s,'k')),rp=val(K(d.n,i,s,'r'));r.push(k||rp?`${k||'-'} kg × ${rp||'-'}`:'')}r.push(val(`d${d.n}.${i}.note`));return r});
+      const body=exs(d).map((e,i)=>{const r=[e.name+(e.k.includes('esc')?' (escalera)':e.k.includes('pir')?' (pirámide)':'')];for(let s=0;s<6;s++){if(s>=e.sets){r.push('');continue}const k=val(K(d.n,i,s,'k')),rp=val(K(d.n,i,s,'r'));r.push(k||rp?`${k||'-'} kg × ${rp||'-'}`:'')}r.push(val(`d${d.n}.${i}.note`));return r});
       doc.autoTable({startY:y+3,head:[['Ejercicio','Serie 1','Serie 2','Serie 3','Serie 4','Serie 5','Serie 6','Nota']],body,theme:'grid',styles:{fontSize:9,cellPadding:1.8,valign:'middle'},headStyles:{fillColor:[23,23,26]},columnStyles:{0:{cellWidth:46,fontStyle:'bold'},7:{cellWidth:60}},margin:{left:14,right:14}});
       y=doc.lastAutoTable.finalY+5;
       const dn=val('d'+d.n+'.note');
